@@ -1,1 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wholesale & Retail Digital Catalogue | Eclipse Global Trading</title>
+    <!-- Bootstrap 5 & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+        /* Top Corporate Header */
+        .top-header {
+            background: linear-gradient(135deg, #091e2c 0%, #0f4c5c 100%);
+            color: #ffffff;
+            padding: 25px 15px 30px;
+            border-bottom: 4px solid #d4af37;
+        }
+        .verified-badge {
+            background: rgba(212, 175, 55, 0.15);
+            color: #ffd700;
+            border: 1px solid #d4af37;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .company-title {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .company-sub {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #b59226);
+            color: #091e2c;
+            font-weight: 700;
+            font-size: 12px;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .btn-outline-light-custom {
+            border: 1px solid rgba(255,255,255,0.4);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            background: rgba(255,255,255,0.05);
+        }
+        /* Search & Filter Bar */
+        .filter-section {
+            background: #ffffff;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .search-input {
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+        .category-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding-top: 12px;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .cat-btn {
+            white-space: nowrap;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: #0f4c5c;
+            color: #ffffff;
+            border-color: #0f4c5c;
+        }
+        /* Product Cards */
+        .catalogue-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        .product-card {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .img-wrapper {
+            position: relative;
+            height: 170px;
+            background: #f1f5f9;
+        }
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .sku-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(9, 30, 44, 0.85);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        .moq-tag {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: #d4af37;
+            color: #091e2c;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .card-content {
+            padding: 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #0f4c5c;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+        .prod-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .prod-desc {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 8px;
+            margin-bottom: 10px;
+        }
+        .wholesale-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f4c5c;
+        }
+        .unit-text {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 400;
+        }
+        .btn-inquire {
+            background: #16a34a;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            transition: 0.2s;
+        }
+        .btn-inquire:hover {
+            background: #15803d;
+            color: #ffffff;
+        }
+        /* Footer */
+        .corporate-footer {
+            background: #091e2c;
+            color: #cbd5e1;
+            padding: 30px 15px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+        }
+        .corporate-footer h5 {
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Corporate Header -->
+<div class="top-header text-center">
+    <div class="verified-badge"><i class="fas fa-check-circle me-1"></i> B2B WHOLESALE & RETAIL SOURCING CATALOGUE</div>
+    <h1 class="company-title" id="headerBizName">ECLIPSE GLOBAL TRADING & IZFA</h1>
+    <p class="company-sub">Direct Wholesale Sourcing | Delhi NCR & Kerala Distribution Network</p>
+    <div class="header-actions">
+        <a href="tel:+919947941146" class="btn-gold"><i class="fas fa-phone-alt me-1"></i> Call: +91 99479 41146</a>
+        <a href="https://wa.me/919947941146?text=Hello,%20I%20checked%20your%20B2B%20Product%20Catalogue.%20Let's%20discuss%20wholesale%20supply." target="_blank" class="btn-outline-light-custom"><i class="fab fa-whatsapp me-1"></i> WhatsApp Desk</a>
+        <button onclick="downloadVCard()" class="btn-outline-light-custom"><i class="fas fa-address-card me-1"></i> Save Business Contact</button>
+    </div>
+</div>
+
+<!-- Sticky Search & Category Filter -->
+<div class="filter-section">
+    <div class="container" style="max-width: 1200px;">
+        <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-8">
+                <input type="text" id="searchInput" class="form-control search-input" placeholder="Search 50+ wholesale products by name, SKU, or category..." onkeyup="filterProducts()">
+            </div>
+            <div class="col-12 col-md-4 text-md-end">
+                <span class="badge bg-dark p-2 w-100 w-md-auto" id="itemCountBadge">Showing 50 Products</span>
+            </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-scroll" id="categoryTabs">
+            <button class="cat-btn active" onclick="setCategory('All', this)">All Products (50)</button>
+            <button class="cat-btn" onclick="setCategory('Jewellery', this)">Jewellery (6)</button>
+            <button class="cat-btn" onclick="setCategory('Men Footwear', this)">Men's Footwear (6)</button>
+            <button class="cat-btn" onclick="setCategory('Women Footwear', this)">Women's Footwear (6)</button>
+            <button class="cat-btn" onclick="setCategory('Kids Footwear', this)">Kids' Footwear (5)</button>
+            <button class="cat-btn" onclick="setCategory('Watches', this)">Watches (6)</button>
+            <button class="cat-btn" onclick="setCategory('Fashion Apparel', this)">Men & Women Wear (7)</button>
+            <button class="cat-btn" onclick="setCategory('Daily Electronics', this)">Daily Life Electronics (7)</button>
+            <button class="cat-btn" onclick="setCategory('Chinese Gadgets', this)">Chinese & Trending Items (7)</button>
+        </div>
+    </div>
+</div>
+
+<!-- Product Grid -->
+<div class="catalogue-container">
+    <div class="row g-3" id="productGrid">
+        <!-- 50 Products injected via JS -->
+    </div>
+</div>
+
+<!-- Corporate Footer -->
+<div class="corporate-footer">
+    <h5>ECLIPSE GROUP | B2B SOURCING & DIGITAL SOLUTIONS</h5>
+    <p class="mb-1">Operations: New Delhi (Sadar Bazar / Chandni Chowk Sourcing) & Kozhikode, Kerala</p>
+    <p class="mb-2">Contact: +91 99479 41146 | Custom Digital Catalogues Powered by <strong>IOE Digital Hub</strong></p>
+</div>
+
+<script>
+    const PHONE_NUMBER = "919947941146";
+    let currentCategory = "All";
+
+    // 50 B2B & Retail Sample Products across all 8 requested categories
+    const PRODUCTS = [
+        // 1. JEWELLERY (6 Items)
+        { sku: "JWL-101", cat: "Jewellery", name: "Gold-Plated Bridal Necklace Set", desc: "Anti-tarnish finish with matching earrings, box packed.", price: "₹280", unit: "/ set", moq: "MOQ: 12 Sets", img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&q=80" },
+        { sku: "JWL-102", cat: "Jewellery", name: "AD Stone Studded Choker", desc: "American Diamond party wear choker for women.", price: "₹195", unit: "/ pc", moq: "MOQ: 10 Pcs", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&q=80" },
+        { sku: "JWL-103", cat: "Jewellery", name: "Oxidized Silver Jhumka Combo", desc: "Assorted ethnic designs, lightweight alloy.", price: "₹45", unit: "/ pair", moq: "MOQ: 24 Pairs", img: "https://images.unsplash.com/photo-1630019852942-f89202989a59?w=400&q=80" },
+        { sku: "JWL-104", cat: "Jewellery", name: "Designer Kada Bangles (Set of 4)", desc: "Micro-gold plated daily wear bangles, all sizes.", price: "₹120", unit: "/ box", moq: "MOQ: 12 Boxes", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&q=80" },
+        { sku: "JWL-105", cat: "Jewellery", name: "Korean Minimalist Pearl Chain", desc: "Trending stainless steel anti-tarnish pendant chain.", price: "₹85", unit: "/ pc", moq: "MOQ: 20 Pcs", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80" },
+        { sku: "JWL-106", cat: "Jewellery", name: "Men's Stainless Steel Cuban Chain", desc: "Heavy duty silver & gold tone fashion chain.", price: "₹110", unit: "/ pc", moq: "MOQ: 15 Pcs", img: "https://images.unsplash.com/photo-1601121141799-c70a18722766?w=400&q=80" },
+
+        // 2. MEN'S FOOTWEAR (6 Items)
+        { sku: "MFT-201", cat: "Men Footwear", name: "Men's Breathable Running Shoes", desc: "EVA sole, knitted mesh upper, sizes 6 to 10.", price: "₹340", unit: "/ pair", moq: "MOQ: 12 Pairs", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" },
+        { sku: "MFT-202", cat: "Men Footwear", name: "Synthetic Leather Formal Loafers", desc: "Cushioned insole, black & tan shades.", price: "₹390", unit: "/ pair", moq: "MOQ: 10 Pairs", img: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=400&q=80" },
+        { sku: "MFT-203", cat: "Men Footwear", name: "Men's Orthopaedic Comfort Sandals", desc: "Soft PU sole, velcro strap, daily rough use.", price: "₹185", unit: "/ pair", moq: "MOQ: 16 Pairs", img: "https://images.unsplash.com/photo-1603487742131-4160ec999306?w=400&q=80" },
+        { sku: "MFT-204", cat: "Men Footwear", name: "EVA Anti-Skid Sport Slides", desc: "Waterproof, ultra-lightweight molded chappal.", price: "₹95", unit: "/ pair", moq: "MOQ: 24 Pairs", img: "https://images.unsplash.com/photo-1562183241-b937e95585b6?w=400&q=80" },
+        { sku: "MFT-205", cat: "Men Footwear", name: "High-Top Urban Canvas Sneakers", desc: "Trendy streetwear sneakers with rubber grip.", price: "₹360", unit: "/ pair", moq: "MOQ: 12 Pairs", img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400&q=80" },
+        { sku: "MFT-206", cat: "Men Footwear", name: "Kolhapuri Style Ethnic Sandals", desc: "Handcrafted synthetic leather festive wear.", price: "₹220", unit: "/ pair", moq: "MOQ: 12 Pairs", img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80" },
+
+        // 3. WOMEN'S FOOTWEAR (6 Items)
+        { sku: "WFT-301", cat: "Women Footwear", name: "Women's Block Heel Party Sandals", desc: "2.5-inch comfort heel, metallic & pastel colors.", price: "₹260", unit: "/ pair", moq: "MOQ: 12 Pairs", img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" },
+        { sku: "WFT-302", cat: "Women Footwear", name: "Embroidered Ethnic Jutti / Mojari", desc: "Soft double-cushioned sole for festive wear.", price: "₹175", unit: "/ pair", moq: "MOQ: 15 Pairs", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80" },
+        { sku: "WFT-303", cat: "Women Footwear", name: "Ladies Soft Doctor Slippers", desc: "Medical grade soft footbed for daily home & walk.", price: "₹140", unit: "/ pair", moq: "MOQ: 20 Pairs", img: "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=400&q=80" },
+        { sku: "WFT-304", cat: "Women Footwear", name: "Women's Casual White Sneakers", desc: "Lightweight PU upper, college & daily wear.", price: "₹310", unit: "/ pair", moq: "MOQ: 12 Pairs", img: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=400&q=80" },
+        { sku: "WFT-305", cat: "Women Footwear", name: "Stylish Flat Bellies / Ballerinas", desc: "Flexible TPR sole, office & casual wear.", price: "₹165", unit: "/ pair", moq: "MOQ: 16 Pairs", img: "https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?w=400&q=80" },
+        { sku: "WFT-306", cat: "Women Footwear", name: "Platform Wedge Sandals", desc: "High durability non-slip sole, assorted colors.", price: "₹240", unit: "/ pair", moq: "MOQ: 12 Pairs", img: "https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=400&q=80" },
+
+        // 4. KIDS' FOOTWEAR (5 Items)
+        { sku: "KFT-401", cat: "Kids Footwear", name: "Kids LED Light-Up Sports Shoes", desc: "Rechargeable/battery LED sole, velcro closure.", price: "₹230", unit: "/ pair", moq: "MOQ: 15 Pairs", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&q=80" },
+        { sku: "KFT-402", cat: "Kids Footwear", name: "Cartoon Character EVA Clogs", desc: "Washable, breathable holes with heel strap.", price: "₹90", unit: "/ pair", moq: "MOQ: 24 Pairs", img: "https://images.unsplash.com/photo-1507464098880-e367bc5d2c08?w=400&q=80" },
+        { sku: "KFT-403", cat: "Kids Footwear", name: "School Black Velcro Shoes", desc: "Durable PVC sole, all-weather school uniform shoe.", price: "₹160", unit: "/ pair", moq: "MOQ: 20 Pairs", img: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400&q=80" },
+        { sku: "KFT-404", cat: "Kids Footwear", name: "Toddler Soft Squeaky Sandals", desc: "Anti-slip soft rubber for 1–4 years kids.", price: "₹85", unit: "/ pair", moq: "MOQ: 24 Pairs", img: "https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=400&q=80" },
+        { sku: "KFT-405", cat: "Kids Footwear", name: "Girls Party Glitter Bellies", desc: "Soft inner padding with bow design.", price: "₹150", unit: "/ pair", moq: "MOQ: 15 Pairs", img: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=400&q=80" },
+
+        // 5. WATCHES (6 Items)
+        { sku: "WCH-501", cat: "Watches", name: "Ultra Series 9 AMOLED Smart Watch", desc: "Bluetooth calling, wireless charging, 2 straps.", price: "₹480", unit: "/ pc", moq: "MOQ: 10 Pcs", img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&q=80" },
+        { sku: "WCH-502", cat: "Watches", name: "Men's Stainless Steel Chronograph", desc: "Water-resistant quartz movement, box packing.", price: "₹290", unit: "/ pc", moq: "MOQ: 12 Pcs", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80" },
+        { sku: "WCH-503", cat: "Watches", name: "Women's Rose Gold Magnetic Strap Watch", desc: "Starry sky dial with stainless steel mesh strap.", price: "₹145", unit: "/ pc", moq: "MOQ: 20 Pcs", img: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80" },
+        { sku: "WCH-504", cat: "Watches", name: "Digital Sports Waterproof Watch", desc: "LED backlight, alarm, stopwatch, shockproof.", price: "₹115", unit: "/ pc", moq: "MOQ: 20 Pcs", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" },
+        { sku: "WCH-505", cat: "Watches", name: "Kids Superhero Projector Watch", desc: "24 image projection, silicone strap.", price: "₹65", unit: "/ pc", moq: "MOQ: 30 Pcs", img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80" },
+        { sku: "WCH-506", cat: "Watches", name: "Couple Analog Gift Watch Set", desc: "Matching his & hers dial in luxury gift box.", price: "₹350", unit: "/ set", moq: "MOQ: 10 Sets", img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=400&q=80" },
+
+        // 6. MEN'S & WOMEN'S FASHION APPAREL (7 Items)
+        { sku: "APR-601", cat: "Fashion Apparel", name: "Men's 100% Cotton Casual Shirts", desc: "Checks & solid patterns, M, L, XL set.", price: "₹260", unit: "/ pc", moq: "MOQ: 12 Pcs", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80" },
+        { sku: "APR-602", cat: "Fashion Apparel", name: "Men's Oversized Drop-Shoulder Tees", desc: "220 GSM bio-wash cotton, trendy back prints.", price: "₹180", unit: "/ pc", moq: "MOQ: 15 Pcs", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80" },
+        { sku: "APR-603", cat: "Fashion Apparel", name: "Men's Stretchable Denim Jeans", desc: "Slim & straight fit, sizes 28 to 36.", price: "₹420", unit: "/ pc", moq: "MOQ: 10 Pcs", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80" },
+        { sku: "APR-604", cat: "Fashion Apparel", name: "Women's Rayon Printed Kurti Set", desc: "Kurti + Pant + Dupatta 3-piece ethnic set.", price: "₹380", unit: "/ set", moq: "MOQ: 10 Sets", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400&q=80" },
+        { sku: "APR-605", cat: "Fashion Apparel", name: "Women's Western Co-ord Set", desc: "Imported ribbed fabric, top & bot
